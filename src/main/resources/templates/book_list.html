@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Livros - Bibliotech</title>
+	<link rel="stylesheet" th:href="@{/css/book_list.css}">
+</head>
+
+<body>
+
+	<h1 class="title">Bibliotech</h1>
+	<h2 class="welcome">Livros cadastrados:</h2>
+
+	<div id="links">
+		<a href="/books">Cadastrar um livro</a>
+	</div>
+
+	<form th:action="@{/books/list}" method="get">
+		<input type="text" name="name" placeholder="Buscar por título" th:value="${search}">
+		<button type="submit">Buscar</button>
+	</form>
+
+	<br>
+
+	<table border="1">
+
+		<tr th:if="${#lists.isEmpty(books)}">
+			<td colspan="5">Sem livros para exibir</td>
+		</tr>
+
+		<tr th:each="book : ${books}">
+			<td><b>Título:</b> <span th:text="${book.name}"></span></td>
+			<td><b>Autor:</b> <span th:text="${book.author}"></span></td>
+			<td><b>Ano:</b> <span th:text="${book.year}"></span></td>
+			<td><b>Gênero:</b> <span th:text="${book.genre}"></span></td>
+			<td><b>Sinopse:</b> <span th:text="${book.description}"></span></td>
+			<td>
+				<img th:src="@{${book.coverURL}}" width="100" />
+			</td>
+			<td>
+				<form th:action="@{/books/delete/{id}(id=${book.id})}" method="post">
+					<button type="submit" onclick="return confirm('Tem certeza que deseja remover este livro?')">
+						Remover
+					</button>
+				</form>
+			</td>
+			<td>
+				<a th:href="@{/books/list/{id}(id=${book.id})}">Ver detalhes</a>
+			</td>
+		</tr>
+		
+	</table>
+</body>
+</html>

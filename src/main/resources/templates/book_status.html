@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Bibliotech</title>
+	<link rel="stylesheet" th:href="@{/css/book_status.css}">
+</head>
+
+<body>
+
+	<h1 class="title">Bibliotech</h1>
+	<h2 class="welcome">Livros cadastrados:</h2>
+
+	<div id="links">
+		<a href="/books">Cadastrar um livro</a>
+		<a href="/books/list">Acessar livros cadastrados</a>
+	</div>
+	
+	<hr>
+
+	<h1>Dados do livro:</h1>
+
+	<p>Título: <b th:text="${book.name}" /></p>
+	<p>Autor: <b th:text="${book.author}" /></p>
+	<p>Ano: <b th:text="${book.year}" /></p>
+	<p>Gênero: <b th:text="${book.genre}" /></p>
+	<p>Sinopse: <b th:text="${book.description}" /></p>
+	<p></p>
+	<td><img th:src="${book.coverURL}" /></td>
+</body>
+
+</html>
